@@ -1,0 +1,7 @@
+crewai
+crewai-tools
+langchain-openai 
+langchain_community 
+python-dotenv 
+pydantic
+rich
