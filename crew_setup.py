@@ -114,3 +114,20 @@ class LeoTutorCrew:
             "quiz": quiz,
             "evaluation": evaluation
         }
+    def evaluate(self, quiz, student_answers):
+
+     evaluation_task = create_evaluation_task(
+        quiz=quiz,
+        student_answers=student_answers
+    )
+
+     evaluator_crew = Crew(
+        agents=[evaluator],
+        tasks=[evaluation_task],
+        process=Process.sequential,
+        verbose=True
+    )
+
+     evaluation = evaluator_crew.kickoff(inputs={})
+
+     return evaluation

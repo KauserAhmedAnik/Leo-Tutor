@@ -140,9 +140,10 @@ if st.session_state.quiz != "":
 
         with st.status("✅ Evaluator is grading...", expanded=True) as status:
 
-            result = tutor.teach(
-                st.session_state.topic,
-                answers
+            evaluation = tutor.evaluate(
+                quiz=st.session_state.quiz,
+                student_answers=answers
+
             )
 
             status.update(
@@ -152,7 +153,7 @@ if st.session_state.quiz != "":
 
         st.subheader("Evaluation")
 
-        st.write(result["evaluation"])
+        st.write(evaluation)
 
         score = st.number_input(
             "Enter score (if shown)",
@@ -165,7 +166,7 @@ if st.session_state.quiz != "":
 
             st.session_state.memory.add_score(score)
             st.session_state.memory.add_feedback(
-                str(result["evaluation"])
+                str(evaluation)
             )
 
             st.success("Saved!")
